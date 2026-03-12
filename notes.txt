@@ -1,0 +1,1 @@
+sudo certbot --nginx -d notes.zomg-media.co.za --redirect

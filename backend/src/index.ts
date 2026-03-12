@@ -7,9 +7,9 @@ import express from "express";
 import { authRouter } from "./routes/auth.js";
 import { assetsRouter } from "./routes/assets.js";
 import { tabsRouter } from "./routes/tabs.js";
-
+    
 const app = express();
-const port = Number(process.env.PORT ?? 4000);
+const port = Number(process.env.PORT ?? 5001);
 const frontendOrigin = process.env.FRONTEND_ORIGIN ?? "http://localhost:5173";
 
 const uploadsPath = path.resolve("backend/uploads");
