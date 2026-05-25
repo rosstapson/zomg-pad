@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: #1f2937;
-  background: #f3f4f6;
+  color: #e6edf3;
+  background: #0d1117;
 }
 
 * {
@@ -31,13 +31,13 @@ input {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  color: #374151;
+  color: #8b949e;
 }
 
 .auth-card {
   width: min(420px, 100%);
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: #161b22;
+  border: 1px solid #30363d;
   border-radius: 12px;
   padding: 1.5rem;
   display: grid;
@@ -50,7 +50,7 @@ input {
 
 .auth-card p {
   margin: 0;
-  color: #6b7280;
+  color: #8b949e;
 }
 
 .auth-card label {
@@ -60,32 +60,48 @@ input {
 }
 
 .auth-card input {
-  border: 1px solid #d1d5db;
+  border: 1px solid #30363d;
   border-radius: 8px;
   padding: 0.6rem 0.7rem;
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #58a6ff;
 }
 
 .auth-card button {
-  border: 1px solid #d1d5db;
+  border: 1px solid #30363d;
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
-  background: #111827;
-  color: #ffffff;
+  background: #21262d;
+  color: #e6edf3;
   cursor: pointer;
 }
 
+.auth-card button:hover:not(:disabled) {
+  background: #30363d;
+}
+
 .auth-card button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: default;
 }
 
 .auth-card .ghost-button {
-  background: #ffffff;
-  color: #111827;
+  background: transparent;
+  color: #8b949e;
+}
+
+.auth-card .ghost-button:hover:not(:disabled) {
+  background: #21262d;
+  color: #e6edf3;
 }
 
 .error-text {
-  color: #b91c1c;
+  color: #f85149;
   font-size: 0.9rem;
 }
 
@@ -96,8 +112,8 @@ input {
 }
 
 .sidebar {
-  border-right: 1px solid #e5e7eb;
-  background: #ffffff;
+  border-right: 1px solid #21262d;
+  background: #161b22;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -108,7 +124,7 @@ input {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #21262d;
 }
 
 .sidebar-header h2 {
@@ -117,18 +133,25 @@ input {
 
 .sidebar-header p {
   margin: 0.25rem 0 0;
-  color: #6b7280;
+  color: #8b949e;
   font-size: 0.85rem;
 }
 
 .sidebar-header button,
 .logout-button,
 .empty-state button {
-  border: 1px solid #d1d5db;
+  border: 1px solid #30363d;
   border-radius: 8px;
-  background: #ffffff;
+  background: #21262d;
+  color: #e6edf3;
   padding: 0.45rem 0.7rem;
   cursor: pointer;
+}
+
+.sidebar-header button:hover,
+.logout-button:hover,
+.empty-state button:hover {
+  background: #30363d;
 }
 
 .tabs-list {
@@ -140,7 +163,7 @@ input {
 }
 
 .tab-item {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #21262d;
   border-radius: 10px;
   padding: 0.6rem;
   display: grid;
@@ -148,9 +171,13 @@ input {
   cursor: pointer;
 }
 
+.tab-item:hover {
+  background: #1c2128;
+}
+
 .tab-item.active {
-  border-color: #111827;
-  background: #f9fafb;
+  border-color: #58a6ff;
+  background: #1c2128;
 }
 
 .tab-item > span {
@@ -166,11 +193,17 @@ input {
 }
 
 .tab-actions button {
-  border: 1px solid #d1d5db;
+  border: 1px solid #30363d;
   border-radius: 6px;
-  background: #ffffff;
+  background: #21262d;
+  color: #8b949e;
   padding: 0.15rem 0.45rem;
   cursor: pointer;
+}
+
+.tab-actions button:hover {
+  background: #30363d;
+  color: #e6edf3;
 }
 
 .logout-button {
@@ -196,42 +229,43 @@ input {
 }
 
 .save-state {
-  color: #6b7280;
+  color: #8b949e;
   font-size: 0.85rem;
 }
 
 .save-state.saving {
-  color: #92400e;
+  color: #d29922;
 }
 
 .save-state.saved {
-  color: #166534;
+  color: #3fb950;
 }
 
 .save-state.error {
-  color: #b91c1c;
+  color: #f85149;
 }
 
 .editor-loading,
 .empty-state {
-  border: 1px dashed #d1d5db;
+  border: 1px dashed #30363d;
   border-radius: 12px;
   padding: 1rem;
-  background: #ffffff;
+  background: #161b22;
 }
 
 .editor-surface {
   min-height: 70vh;
-  border: 1px solid #d1d5db;
+  border: 1px solid #30363d;
   border-radius: 12px;
   padding: 1rem;
-  background: #ffffff;
+  background: #161b22;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .editor-surface:focus {
   outline: none;
+  border-color: #388bfd;
 }
 
 .editor-surface p {
@@ -248,9 +282,9 @@ input {
 .error-banner {
   padding: 0.75rem;
   border-radius: 10px;
-  border: 1px solid #fecaca;
-  background: #fef2f2;
-  color: #991b1b;
+  border: 1px solid #6e2a2a;
+  background: #2d1b1b;
+  color: #f85149;
 }
 
 @media (max-width: 980px) {
