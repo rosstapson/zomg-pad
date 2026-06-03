@@ -17,11 +17,13 @@ import { RichEditor } from "../components/RichEditor";
 interface NotesPageProps {
   user: PublicUser;
   onLoggedOut: () => void;
+  isDark: boolean;
+  onToggleTheme: () => void;
 }
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
-export function NotesPage({ user, onLoggedOut }: NotesPageProps) {
+export function NotesPage({ user, onLoggedOut, isDark, onToggleTheme }: NotesPageProps) {
   const [tabs, setTabs] = useState<NoteTabDTO[]>([]);
   const [selectedTabId, setSelectedTabId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -304,7 +306,12 @@ export function NotesPage({ user, onLoggedOut }: NotesPageProps) {
       <main className="editor-pane">
         <div className="editor-header">
           <h1>{selectedTab?.title ?? "No tab selected"}</h1>
-          <span className={`save-state ${saveState}`}>Status: {saveState}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            <span className={`save-state ${saveState}`}>Status: {saveState}</span>
+            <button type="button" className="theme-toggle" onClick={onToggleTheme} title="Toggle dark mode">
+              {isDark ? "☀" : "🌙"}
+            </button>
+          </div>
         </div>
 
         {loading ? <div className="empty-state">Loading tabs...</div> : null}

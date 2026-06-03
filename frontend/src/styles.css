@@ -1,7 +1,30 @@
 :root {
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: #1f2937;
-  background: #f3f4f6;
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-border: #e5e7eb;
+  --color-border-input: #d1d5db;
+  --color-text: #1f2937;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-text-inverted: #ffffff;
+  --color-ink: #111827;
+  --color-active-bg: #f9fafb;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+[data-theme="dark"] {
+  --color-bg: #111827;
+  --color-surface: #1f2937;
+  --color-border: #374151;
+  --color-border-input: #4b5563;
+  --color-text: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-text-inverted: #111827;
+  --color-ink: #f9fafb;
+  --color-active-bg: #374151;
 }
 
 * {
@@ -31,13 +54,13 @@ input {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  color: #374151;
+  color: var(--color-text-secondary);
 }
 
 .auth-card {
   width: min(420px, 100%);
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 1.5rem;
   display: grid;
@@ -50,7 +73,7 @@ input {
 
 .auth-card p {
   margin: 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .auth-card label {
@@ -60,17 +83,19 @@ input {
 }
 
 .auth-card input {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-input);
   border-radius: 8px;
   padding: 0.6rem 0.7rem;
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .auth-card button {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-input);
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
-  background: #111827;
-  color: #ffffff;
+  background: var(--color-ink);
+  color: var(--color-text-inverted);
   cursor: pointer;
 }
 
@@ -80,8 +105,8 @@ input {
 }
 
 .auth-card .ghost-button {
-  background: #ffffff;
-  color: #111827;
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 
 .error-text {
@@ -96,8 +121,8 @@ input {
 }
 
 .sidebar {
-  border-right: 1px solid #e5e7eb;
-  background: #ffffff;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -108,7 +133,7 @@ input {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .sidebar-header h2 {
@@ -117,16 +142,17 @@ input {
 
 .sidebar-header p {
   margin: 0.25rem 0 0;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
 .sidebar-header button,
 .logout-button,
 .empty-state button {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-input);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--color-surface);
+  color: var(--color-text);
   padding: 0.45rem 0.7rem;
   cursor: pointer;
 }
@@ -140,7 +166,7 @@ input {
 }
 
 .tab-item {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 0.6rem;
   display: grid;
@@ -149,8 +175,8 @@ input {
 }
 
 .tab-item.active {
-  border-color: #111827;
-  background: #f9fafb;
+  border-color: var(--color-ink);
+  background: var(--color-active-bg);
 }
 
 .tab-item > span {
@@ -166,9 +192,10 @@ input {
 }
 
 .tab-actions button {
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-input);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--color-surface);
+  color: var(--color-text);
   padding: 0.15rem 0.45rem;
   cursor: pointer;
 }
@@ -178,6 +205,7 @@ input {
 }
 
 .editor-pane {
+  background: var(--color-bg);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -196,7 +224,7 @@ input {
 }
 
 .save-state {
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
 }
 
@@ -214,18 +242,19 @@ input {
 
 .editor-loading,
 .empty-state {
-  border: 1px dashed #d1d5db;
+  border: 1px dashed var(--color-border-input);
   border-radius: 12px;
   padding: 1rem;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .editor-surface {
   min-height: 70vh;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-input);
   border-radius: 12px;
   padding: 1rem;
-  background: #ffffff;
+  background: var(--color-surface);
+  color: var(--color-text);
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -251,6 +280,17 @@ input {
   border: 1px solid #fecaca;
   background: #fef2f2;
   color: #991b1b;
+}
+
+.theme-toggle {
+  border: 1px solid var(--color-border-input);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0.3rem 0.55rem;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
 }
 
 @media (max-width: 980px) {

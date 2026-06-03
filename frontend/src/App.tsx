@@ -7,6 +7,18 @@ import { NotesPage } from "./pages/NotesPage";
 export function App() {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    const stored = localStorage.getItem("theme");
+    if (stored) return stored === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  const toggleTheme = () => setIsDark((d) => !d);
 
   useEffect(() => {
     let mounted = true;
@@ -42,5 +54,5 @@ export function App() {
     return <AuthPage onAuthenticated={setUser} />;
   }
 
-  return <NotesPage user={user} onLoggedOut={() => setUser(null)} />;
+  return <NotesPage user={user} onLoggedOut={() => setUser(null)} isDark={isDark} onToggleTheme={toggleTheme} />;
 }
