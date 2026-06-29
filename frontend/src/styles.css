@@ -90,6 +90,11 @@ input {
   color: var(--color-text);
 }
 
+.auth-card input:focus {
+  outline: none;
+  border-color: var(--color-ink);
+}
+
 .auth-card button {
   border: 1px solid var(--color-border-input);
   border-radius: 8px;
@@ -99,8 +104,13 @@ input {
   cursor: pointer;
 }
 
+.auth-card button:hover:not(:disabled) {
+  background: var(--color-active-bg);
+  color: var(--color-text);
+}
+
 .auth-card button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: default;
 }
 
@@ -109,8 +119,13 @@ input {
   color: var(--color-ink);
 }
 
+.auth-card .ghost-button:hover:not(:disabled) {
+  background: var(--color-active-bg);
+  color: var(--color-text);
+}
+
 .error-text {
-  color: #b91c1c;
+  color: #f85149;
   font-size: 0.9rem;
 }
 
@@ -157,6 +172,12 @@ input {
   cursor: pointer;
 }
 
+.sidebar-header button:hover,
+.logout-button:hover,
+.empty-state button:hover {
+  background: var(--color-active-bg);
+}
+
 .tabs-list {
   display: grid;
   gap: 0.5rem;
@@ -172,6 +193,10 @@ input {
   display: grid;
   gap: 0.5rem;
   cursor: pointer;
+}
+
+.tab-item:hover {
+  background: var(--color-active-bg);
 }
 
 .tab-item.active {
@@ -198,6 +223,10 @@ input {
   color: var(--color-text);
   padding: 0.15rem 0.45rem;
   cursor: pointer;
+}
+
+.tab-actions button:hover {
+  background: var(--color-active-bg);
 }
 
 .logout-button {
@@ -229,15 +258,15 @@ input {
 }
 
 .save-state.saving {
-  color: #92400e;
+  color: #d29922;
 }
 
 .save-state.saved {
-  color: #166534;
+  color: #3fb950;
 }
 
 .save-state.error {
-  color: #b91c1c;
+  color: #f85149;
 }
 
 .editor-loading,
@@ -261,6 +290,7 @@ input {
 
 .editor-surface:focus {
   outline: none;
+  border-color: var(--color-ink);
 }
 
 .editor-surface p {
@@ -277,9 +307,9 @@ input {
 .error-banner {
   padding: 0.75rem;
   border-radius: 10px;
-  border: 1px solid #fecaca;
-  background: #fef2f2;
-  color: #991b1b;
+  border: 1px solid #6e2a2a;
+  background: #2d1b1b;
+  color: #f85149;
 }
 
 .theme-toggle {
