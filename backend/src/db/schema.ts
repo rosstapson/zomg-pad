@@ -1,4 +1,4 @@
-import { index, integer, pgTable, serial, text, timestamp, varchar } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, serial, text, timestamp, varchar, bigint } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
@@ -40,6 +40,24 @@ export const userPreferences = pgTable(
   },
   (table) => ({
     lastActiveIdx: index("user_preferences_last_active_idx").on(table.lastActiveTabId)
+  })
+);
+
+export const userFiles = pgTable(
+  "user_files",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    originalName: varchar("original_name", { length: 500 }).notNull(),
+    filePath: text("file_path").notNull(),
+    mimeType: varchar("mime_type", { length: 120 }).notNull(),
+    byteSize: bigint("byte_size", { mode: "number" }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow()
+  },
+  (table) => ({
+    userFileIdx: index("user_files_user_id_idx").on(table.userId)
   })
 );
 

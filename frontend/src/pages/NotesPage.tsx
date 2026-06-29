@@ -12,6 +12,7 @@ import {
   setLastActiveTab,
   uploadPastedImage
 } from "../api/client";
+import { FilesPane } from "../components/FilesPane";
 import { RichEditor } from "../components/RichEditor";
 
 interface NotesPageProps {
@@ -22,6 +23,7 @@ interface NotesPageProps {
 }
 
 type SaveState = "idle" | "saving" | "saved" | "error";
+type ActiveView = "notes" | "files";
 
 export function NotesPage({ user, onLoggedOut, isDark, onToggleTheme }: NotesPageProps) {
   const [tabs, setTabs] = useState<NoteTabDTO[]>([]);
@@ -29,6 +31,7 @@ export function NotesPage({ user, onLoggedOut, isDark, onToggleTheme }: NotesPag
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [saveState, setSaveState] = useState<SaveState>("idle");
+  const [activeView, setActiveView] = useState<ActiveView>("notes");
 
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -176,7 +179,11 @@ export function NotesPage({ user, onLoggedOut, isDark, onToggleTheme }: NotesPag
         try {
           const response = await saveTabContent(currentTabId, content);
           setTabs((currentTabs) =>
-            currentTabs.map((tab) => (tab.id === currentTabId ? response.tab : tab))
+            currentTabs.map((tab) =>
+              tab.id === currentTabId
+                ? { ...response.tab, content: tab.content }
+                : tab
+            )
           );
           setSaveState("saved");
         } catch {
@@ -228,11 +235,28 @@ export function NotesPage({ user, onLoggedOut, isDark, onToggleTheme }: NotesPag
       <aside className="sidebar">
         <div className="sidebar-header">
           <div>
-            <h2>Your tabs</h2>
+            <h2>zomg-pad</h2>
             <p>{user.email}</p>
           </div>
           <button onClick={() => void handleCreateTab()} type="button">
             New
+          </button>
+        </div>
+
+        <div className="sidebar-nav">
+          <button
+            type="button"
+            className={`nav-item ${activeView === "notes" ? "active" : ""}`}
+            onClick={() => setActiveView("notes")}
+          >
+            Notes
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${activeView === "files" ? "active" : ""}`}
+            onClick={() => setActiveView("files")}
+          >
+            Files
           </button>
         </div>
 
@@ -305,36 +329,44 @@ export function NotesPage({ user, onLoggedOut, isDark, onToggleTheme }: NotesPag
 
       <main className="editor-pane">
         <div className="editor-header">
-          <h1>{selectedTab?.title ?? "No tab selected"}</h1>
+          <h1>{activeView === "files" ? "Files" : (selectedTab?.title ?? "No tab selected")}</h1>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <span className={`save-state ${saveState}`}>Status: {saveState}</span>
+            {activeView === "notes" ? (
+              <span className={`save-state ${saveState}`}>Status: {saveState}</span>
+            ) : null}
             <button type="button" className="theme-toggle" onClick={onToggleTheme} title="Toggle dark mode">
               {isDark ? "☀" : "🌙"}
             </button>
           </div>
         </div>
 
-        {loading ? <div className="empty-state">Loading tabs...</div> : null}
-        {!loading && !selectedTab ? (
-          <div className="empty-state">
-            <p>Create your first tab to start writing.</p>
-            <button onClick={() => void handleCreateTab()} type="button">
-              Create tab
-            </button>
-          </div>
-        ) : null}
+        {activeView === "files" ? (
+          <FilesPane isDark={isDark} />
+        ) : (
+          <>
+            {loading ? <div className="empty-state">Loading tabs...</div> : null}
+            {!loading && !selectedTab ? (
+              <div className="empty-state">
+                <p>Create your first tab to start writing.</p>
+                <button onClick={() => void handleCreateTab()} type="button">
+                  Create tab
+                </button>
+              </div>
+            ) : null}
 
-        {!loading && selectedTab ? (
-          <RichEditor
-            content={selectedTab.content}
-            onContentChange={(content) => {
-              void handleEditorContentChange(content);
-            }}
-            onImagePaste={handlePasteImage}
-          />
-        ) : null}
+            {!loading && selectedTab ? (
+              <RichEditor
+                content={selectedTab.content}
+                onContentChange={(content) => {
+                  void handleEditorContentChange(content);
+                }}
+                onImagePaste={handlePasteImage}
+              />
+            ) : null}
 
-        {error ? <div className="error-banner">{error}</div> : null}
+            {error ? <div className="error-banner">{error}</div> : null}
+          </>
+        )}
       </main>
     </div>
   );

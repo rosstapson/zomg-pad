@@ -1,4 +1,4 @@
-import type { NoteTabDTO, PublicUser, TabsListResponse } from "@shared/contracts";
+import type { NoteTabDTO, PublicUser, TabsListResponse, UserFilesListResponse } from "@shared/contracts";
 
 type JsonPrimitive = string | number | boolean | null;
 type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
@@ -141,6 +141,25 @@ export async function uploadPastedImage(file: File, tabId: number): Promise<{ ur
     method: "POST",
     body: formData
   });
+}
+
+export async function listFiles(): Promise<UserFilesListResponse> {
+  return request<UserFilesListResponse>("/api/files", { method: "GET" });
+}
+
+export async function uploadFiles(files: File[]): Promise<UserFilesListResponse> {
+  const formData = new FormData();
+  for (const file of files) {
+    formData.append("files", file);
+  }
+  return request<UserFilesListResponse>("/api/files/upload", {
+    method: "POST",
+    body: formData
+  });
+}
+
+export async function deleteFile(fileId: number): Promise<void> {
+  await request<void>(`/api/files/${fileId}`, { method: "DELETE" });
 }
 
 export { ApiError };

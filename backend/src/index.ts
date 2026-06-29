@@ -6,6 +6,7 @@ import cors from "cors";
 import express from "express";
 import { authRouter } from "./routes/auth.js";
 import { assetsRouter } from "./routes/assets.js";
+import { filesRouter } from "./routes/files.js";
 import { tabsRouter } from "./routes/tabs.js";
     
 const app = express();
@@ -33,6 +34,7 @@ app.get("/api/health", (_request, response) => {
 app.use("/api/auth", authRouter);
 app.use("/api/tabs", tabsRouter);
 app.use("/api/assets", assetsRouter);
+app.use("/api/files", filesRouter);
 
 app.use((error: unknown, _request: express.Request, response: express.Response, _next: express.NextFunction) => {
   const message = error instanceof Error ? error.message : "Internal server error";

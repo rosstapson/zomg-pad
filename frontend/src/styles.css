@@ -293,6 +293,140 @@ input {
   line-height: 1;
 }
 
+.sidebar-nav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-item {
+  flex: 1;
+  border: 1px solid var(--color-border-input);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.nav-item.active {
+  background: var(--color-ink);
+  color: var(--color-text-inverted);
+  border-color: var(--color-ink);
+}
+
+.files-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.files-drop-zone {
+  border: 2px dashed var(--color-border-input);
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  background: var(--color-surface);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.files-drop-zone:hover,
+.files-drop-zone:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  color: var(--color-text);
+}
+
+.files-drop-zone.drag-over {
+  border-color: var(--color-ink);
+  background: var(--color-active-bg);
+  color: var(--color-text);
+}
+
+.files-drop-zone.uploading {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.file-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  background: var(--color-surface);
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.file-name {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-name:hover {
+  text-decoration: underline;
+}
+
+.file-meta {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.file-row-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.file-action-btn {
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.file-action-btn:hover {
+  background: var(--color-active-bg);
+}
+
+.file-delete-btn {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.file-delete-btn:hover {
+  background: #fef2f2;
+}
+
 @media (max-width: 980px) {
   .notes-layout {
     grid-template-columns: 1fr;
